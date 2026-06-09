@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AdCraft Studio - Platform jasa pembuatan iklan digital profesional. Hubungkan bisnis Anda dengan tim kreatif terverifikasi.">
+  <meta name="keywords" content="jasa iklan, iklan digital, company profile, kampanye iklan, UMKM, promosi digital">
+  <title>AdCraft Studio - Platform Jasa Iklan Digital</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="#home" class="navbar-logo">
+        <div class="logo-icon">🎨</div>
+        <span>AdCraft <span class="text-gradient">Studio</span></span>
+      </a>
+      
+      <div class="navbar-links">
+        <a href="#home" class="active">Beranda</a>
+        <a href="#services">Layanan</a>
+        <a href="#order">Pesan Jasa</a>
+        <a href="#home" onclick="document.getElementById('pricing-section')?.scrollIntoView({behavior:'smooth'})">Harga</a>
+      </div>
+      
+      <div class="navbar-actions">
+        <a href="#login" class="btn btn-ghost">Masuk</a>
+        <a href="#register" class="btn btn-primary btn-sm">Daftar Gratis</a>
+      </div>
+      
+      <div class="navbar-hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Beranda</a>
+    <a href="#services">Layanan</a>
+    <a href="#order">Pesan Jasa</a>
+    <a href="#login">Masuk</a>
+    <a href="#register">Daftar Gratis</a>
+    <div style="border-top:1px solid var(--border);padding-top:16px;margin-top:8px;">
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;">Quick Demo Login:</p>
+      <button class="btn btn-primary btn-sm" style="width:100%;margin-bottom:8px;" onclick="quickLogin('client')">👤 Login sebagai Klien</button>
+      <button class="btn btn-outline btn-sm" style="width:100%;margin-bottom:8px;" onclick="quickLogin('creative')">🎨 Login sebagai Tim Kreatif</button>
+      <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="quickLogin('admin')">⚙️ Login sebagai Admin</button>
+    </div>
+  </div>
+
+  <!-- ============ SIDEBAR (for Dashboard) ============ -->
+  <aside class="sidebar" id="sidebar" style="display:none;">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Menu Utama</div>
+      <div class="sidebar-link active" data-page="#dashboard-client">
+        <span class="link-icon">📊</span> Dashboard
+      </div>
+      <div class="sidebar-link" data-page="#order">
+        <span class="link-icon">📝</span> Pesan Jasa
+      </div>
+      <div class="sidebar-link" data-page="#project-detail">
+        <span class="link-icon">📁</span> Proyek Saya
+        <span class="badge">3</span>
+      </div>
+      <div class="sidebar-link" data-page="#payment">
+        <span class="link-icon">💳</span> Pembayaran
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Lainnya</div>
+      <div class="sidebar-link" data-page="#profile">
+        <span class="link-icon">👤</span> Profil
+      </div>
+      <div class="sidebar-link" data-page="#services">
+        <span class="link-icon">🛍️</span> Katalog Layanan
+      </div>
+      <div class="sidebar-link" onclick="quickLogin('creative')">
+        <span class="link-icon">🎨</span> View Tim Kreatif
+      </div>
+      <div class="sidebar-link" onclick="quickLogin('admin')">
+        <span class="link-icon">⚙️</span> View Admin
+      </div>
+    </div>
+    <div class="sidebar-section" style="margin-top:auto;padding-top:16px;border-top:1px solid var(--border);">
+      <div class="sidebar-link" onclick="AppState.isLoggedIn=false;router.navigate('#home');location.reload();">
+        <span class="link-icon">🚪</span> Keluar
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================================================ -->
+  <!-- PAGE: HOME / LANDING PAGE -->
+  <!-- ============================================================ -->
+  <div class="page-view active" id="page-home">
+    
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg">
+        <div class="hero-grid"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="hero-badge">
+            <span class="dot"></span>
+            Platform #1 Jasa Iklan Digital
+          </div>
+          <h1>
+            Wujudkan <span class="highlight">Iklan Impian</span> Bisnis Anda
+          </h1>
+          <p class="hero-desc">
+            Hubungkan bisnis Anda dengan tim kreatif profesional. Dari iklan produk, company profile, hingga kampanye digital — semua dalam satu platform.
+          </p>
+          <div class="hero-buttons">
+            <a href="#register" class="btn btn-primary btn-lg">Mulai Sekarang →</a>
+            <a href="#services" class="btn btn-outline btn-lg">Lihat Layanan</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="stat-number" data-count="500" data-suffix="+">0</div>
+              <div class="stat-label">Proyek Selesai</div>
+            </div>
+            <div class="hero-stat">
+              <div class="stat-number" data-count="150" data-suffix="+">0</div>
+              <div class="stat-label">Tim Kreatif</div>
+            </div>
+            <div class="hero-stat">
+              <div class="stat-number" data-count="98" data-suffix="%">0</div>
+              <div class="stat-label">Kepuasan Klien</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="hero-visual">
+          <div class="hero-mockup">
+            <div class="mockup-header">
+              <div class="mockup-dot"></div>
+              <div class="mockup-dot"></div>
+              <div class="mockup-dot"></div>
+            </div>
+            <div class="mockup-content">
+              <div class="mockup-bar accent"></div>
+              <div class="mockup-bar long"></div>
+              <div class="mockup-bar medium"></div>
+              <div class="mockup-bar short"></div>
+              <div class="mockup-grid">
+                <div class="mockup-card"></div>
+                <div class="mockup-card"></div>
+                <div class="mockup-card"></div>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:8px;">
+                <div class="mockup-bar accent" style="width:30%;height:32px;border-radius:8px;"></div>
+                <div class="mockup-bar" style="width:30%;height:32px;border-radius:8px;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="floating-badge badge-1">
+            <span class="badge-icon">🚀</span> Proyek Aktif: 127
+          </div>
+          <div class="floating-badge badge-2">
+            <span class="badge-icon">⭐</span> Rating: 4.9/5
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Demo Access -->
+    <section class="section" style="padding:32px 0;">
+      <div class="container">
+        <div class="card-glass" style="padding:24px;text-align:center;">
+          <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:16px;">
+            🎯 <strong>Demo Interaktif</strong> — Coba langsung semua fitur tanpa registrasi
+          </p>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="quickLogin('client')">👤 Login sebagai Klien</button>
+            <button class="btn btn-accent btn-sm" onclick="quickLogin('creative')">🎨 Login sebagai Tim Kreatif</button>
+            <button class="btn btn-outline btn-sm" onclick="quickLogin('admin')">⚙️ Login sebagai Admin</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">Layanan Kami</div>
+          <h2 class="section-title">Solusi Iklan Digital <span class="text-gradient">Lengkap</span></h2>
+          <p class="section-desc">Berbagai jenis layanan iklan profesional untuk kebutuhan promosi bisnis Anda</p>
+        </div>
+        
+        <div class="services-grid">
+          <div class="service-card stagger-1 animate-on-scroll" onclick="selectService('Iklan Produk')">
+            <div class="service-icon">📦</div>
+            <h3>Iklan Produk</h3>
+            <p>Desain iklan produk yang menarik untuk e-commerce, marketplace, dan media sosial.</p>
+            <span class="service-tag">Mulai Rp 1.5 Juta</span>
+          </div>
+          
+          <div class="service-card stagger-2 animate-on-scroll" onclick="selectService('Company Profile')">
+            <div class="service-icon">🏢</div>
+            <h3>Company Profile</h3>
+            <p>Buat profil perusahaan profesional yang mencerminkan brand identity Anda.</p>
+            <span class="service-tag">Mulai Rp 5 Juta</span>
+          </div>
+          
+          <div class="service-card stagger-3 animate-on-scroll" onclick="selectService('Kampanye Digital')">
+            <div class="service-icon">📢</div>
+            <h3>Kampanye Digital</h3>
+            <p>Strategi kampanye iklan digital terintegrasi untuk meningkatkan brand awareness.</p>
+            <span class="service-tag">Mulai Rp 8 Juta</span>
+          </div>
+          
+          <div class="service-card stagger-4 animate-on-scroll" onclick="selectService('Iklan UMKM')">
+            <div class="service-icon">🏪</div>
+            <h3>Iklan UMKM</h3>
+            <p>Paket iklan terjangkau khusus untuk pelaku UMKM yang ingin go digital.</p>
+            <span class="service-tag">Mulai Rp 800 Ribu</span>
+          </div>
+          
+          <div class="service-card stagger-5 animate-on-scroll" onclick="selectService('Media Sosial')">
+            <div class="service-icon">📱</div>
+            <h3>Media Sosial</h3>
+            <p>Konten iklan untuk Instagram, TikTok, Facebook, dan platform sosial lainnya.</p>
+            <span class="service-tag">Mulai Rp 1.2 Juta</span>
+          </div>
+          
+          <div class="service-card stagger-6 animate-on-scroll" onclick="selectService('Video Promosi')">
+            <div class="service-icon">🎬</div>
+            <h3>Video Promosi</h3>
+            <p>Produksi video iklan profesional untuk YouTube, TV, dan digital billboard.</p>
+            <span class="service-tag">Mulai Rp 10 Juta</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">Cara Kerja</div>
+          <h2 class="section-title">Mudah & <span class="text-gradient">Transparan</span></h2>
+          <p class="section-desc">Hanya 4 langkah untuk mendapatkan iklan profesional</p>
+        </div>
+        
+        <div class="steps-container">
+          <div class="step-card stagger-1 animate-on-scroll">
+            <div class="step-number">1</div>
+            <h4>Pilih Layanan</h4>
+            <p>Tentukan jenis iklan yang Anda butuhkan dari katalog layanan kami.</p>
+          </div>
+          
+          <div class="step-card stagger-2 animate-on-scroll">
+            <div class="step-number">2</div>
+            <h4>Upload Brief</h4>
+            <p>Kirim brief, referensi desain, dan detail kebutuhan proyek Anda.</p>
+          </div>
+          
+          <div class="step-card stagger-3 animate-on-scroll">
+            <div class="step-number">3</div>
+            <h4>Proses Kreatif</h4>
+            <p>Tim kreatif mengerjakan desain dan Anda dapat memantau progres real-time.</p>
+          </div>
+          
+          <div class="step-card stagger-4 animate-on-scroll">
+            <div class="step-number">4</div>
+            <h4>Terima Hasil</h4>
+            <p>Review, ajukan revisi jika perlu, dan terima file final berkualitas tinggi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">Harga</div>
+          <h2 class="section-title">Paket <span class="text-gradient">Terjangkau</span></h2>
+          <p class="section-desc">Pilih paket yang sesuai dengan kebutuhan dan budget bisnis Anda</p>
+        </div>
+        
+        <div class="pricing-grid">
+          <div class="pricing-card stagger-1 animate-on-scroll">
+            <div class="pricing-name">Starter</div>
+            <div class="pricing-price">Rp 1.5<span>Juta</span></div>
+            <div class="pricing-desc">Cocok untuk UMKM yang baru memulai promosi digital</div>
+            <div class="pricing-features">
+              <div class="pricing-feature"><span class="check">✓</span> 1 Desain Iklan</div>
+              <div class="pricing-feature"><span class="check">✓</span> 2x Revisi</div>
+              <div class="pricing-feature"><span class="check">✓</span> Format Digital (JPG/PNG)</div>
+              <div class="pricing-feature"><span class="check">✓</span> Pengerjaan 3 Hari</div>
+              <div class="pricing-feature"><span class="check">✓</span> Support via Chat</div>
+            </div>
+            <button class="btn btn-outline" style="width:100%;" onclick="selectService('Paket Starter')">Pilih Starter</button>
+          </div>
+          
+          <div class="pricing-card popular stagger-2 animate-on-scroll">
+            <div class="pricing-name">Professional</div>
+            <div class="pricing-price">Rp 5.5<span>Juta</span></div>
+            <div class="pricing-desc">Paket terlaris untuk bisnis yang serius dengan branding</div>
+            <div class="pricing-features">
+              <div class="pricing-feature"><span class="check">✓</span> 5 Desain Iklan</div>
+              <div class="pricing-feature"><span class="check">✓</span> Unlimited Revisi</div>
+              <div class="pricing-feature"><span class="check">✓</span> Source File (AI/PSD)</div>
+              <div class="pricing-feature"><span class="check">✓</span> 1 Video Pendek (30s)</div>
+              <div class="pricing-feature"><span class="check">✓</span> Pengerjaan 5 Hari</div>
+              <div class="pricing-feature"><span class="check">✓</span> Dedicated Designer</div>
+              <div class="pricing-feature"><span class="check">✓</span> Priority Support</div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" onclick="selectService('Paket Professional')">Pilih Professional</button>
+          </div>
+          
+          <div class="pricing-card stagger-3 animate-on-scroll">
+            <div class="pricing-name">Enterprise</div>
+            <div class="pricing-price">Rp 15<span>Juta</span></div>
+            <div class="pricing-desc">Solusi lengkap untuk perusahaan dan brand besar</div>
+            <div class="pricing-features">
+              <div class="pricing-feature"><span class="check">✓</span> 15 Desain Multi-Platform</div>
+              <div class="pricing-feature"><span class="check">✓</span> Unlimited Revisi</div>
+              <div class="pricing-feature"><span class="check">✓</span> Brand Guidelines</div>
+              <div class="pricing-feature"><span class="check">✓</span> 3 Video (60s)</div>
+              <div class="pricing-feature"><span class="check">✓</span> Strategi Kampanye</div>
+              <div class="pricing-feature"><span class="check">✓</span> Account Manager</div>
+              <div class="pricing-feature"><span class="check">✓</span> 24/7 Support</div>
+            </div>
+            <button class="btn btn-outline" style="width:100%;" onclick="selectService('Paket Enterprise')">Pilih Enterprise</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">Testimoni</div>
+          <h2 class="section-title">Dipercaya <span class="text-gradient">Ratusan Klien</span></h2>
+        </div>
+        
+        <div class="testimonials-grid">
+          <div class="testimonial-card stagger-1 animate-on-scroll">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"AdCraft Studio membantu UMKM kami naik level. Desain iklan yang dihasilkan sangat profesional dan penjualan meningkat 40% setelah kampanye digital."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">AS</div>
+              <div class="testimonial-info">
+                <h5>Andi Susanto</h5>
+                <p>Pemilik Toko Berkah</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="testimonial-card stagger-2 animate-on-scroll">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Proses yang transparan dan hasil yang luar biasa. Tim kreatif sangat responsif dan memahami brief dengan baik. Highly recommended!"</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">DR</div>
+              <div class="testimonial-info">
+                <h5>Diana Rahmawati</h5>
+                <p>Marketing Manager, PT Tech Solutions</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="testimonial-card stagger-3 animate-on-scroll">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Company profile yang dibuat sangat memukau. Klien kami terkesan dengan presentasi yang profesional. Akan terus menggunakan AdCraft Studio."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">BW</div>
+              <div class="testimonial-info">
+                <h5>Budi Wicaksono</h5>
+                <p>CEO, Startup XYZ</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2>Siap Membuat <span class="text-gradient">Iklan Profesional?</span></h2>
+          <p>Bergabung dengan ratusan bisnis yang telah mempercayakan kebutuhan iklan mereka kepada AdCraft Studio.</p>
+          <div style="display:flex;gap:16px;justify-content:center;">
+            <a href="#register" class="btn btn-primary btn-lg">Daftar Gratis Sekarang</a>
+            <a href="#services" class="btn btn-outline btn-lg">Pelajari Lebih Lanjut</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="navbar-logo" style="margin-bottom:8px;">
+              <div class="logo-icon">🎨</div>
+              <span>AdCraft <span class="text-gradient">Studio</span></span>
+            </div>
+            <p>Platform terpadu untuk pemesanan jasa iklan digital dengan manajemen proyek, pembayaran, revisi, dan pengiriman hasil dalam satu sistem.</p>
+            <div class="footer-socials">
+              <a href="#" class="footer-social-link">📘</a>
+              <a href="#" class="footer-social-link">📸</a>
+              <a href="#" class="footer-social-link">🐦</a>
+              <a href="#" class="footer-social-link">💼</a>
+            </div>
+          </div>
+          
+          <div class="footer-column">
+            <h4>Layanan</h4>
+            <a href="#services">Iklan Produk</a>
+            <a href="#services">Company Profile</a>
+            <a href="#services">Kampanye Digital</a>
+            <a href="#services">Iklan UMKM</a>
+            <a href="#services">Video Promosi</a>
+          </div>
+          
+          <div class="footer-column">
+            <h4>Perusahaan</h4>
+            <a href="#">Tentang Kami</a>
+            <a href="#">Karir</a>
+            <a href="#">Blog</a>
+            <a href="#">Kontak</a>
+          </div>
+          
+          <div class="footer-column">
+            <h4>Support</h4>
+            <a href="#">FAQ</a>
+            <a href="#">Syarat & Ketentuan</a>
+            <a href="#">Kebijakan Privasi</a>
+            <a href="#">Bantuan</a>
+          </div>
+        </div>
+        
+        <div class="footer-bottom">
+          <p>© 2026 AdCraft Studio. All rights reserved.</p>
+          <p>Dibuat dengan ❤️ untuk kreator Indonesia</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PAGE: LOGIN -->
+  <!-- ============================================================ -->
+  <div class="page-view" id="page-login">
+    <div class="auth-page">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="logo">🎨</div>
+          <h2>Selamat Datang</h2>
+          <p>Masuk ke akun AdCraft Studio Anda</p>
+        </div>
+        
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" class="form-input" placeholder="nama@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" class="form-input" placeholder="Masukkan password" required>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+            <label class="form-checkbox">
+              <input type="checkbox"> Ingat saya
+            </label>
+            <a href="#" style="font-size:0.85rem;color:var(--primary-light);">Lupa password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Masuk</button>
+        </form>
+        
+        <div class="auth-divider">atau</div>
+        
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="quickLogin('client')">👤 Demo Login sebagai Klien</button>
+          <button class="btn btn-outline btn-sm" onclick="quickLogin('creative')">🎨 Demo Login sebagai Tim Kreatif</button>
+          <button class="btn btn-outline btn-sm" onclick="quickLogin('admin')">⚙️ Demo Login sebagai Admin</button>
+        </div>
+        
+        <div class="auth-footer">
+          Belum punya akun? <a href="#register">Daftar sekarang</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PAGE: REGISTER -->
+  <!-- ============================================================ -->
+  <div class="page-view" id="page-register">
+    <div class="auth-page">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="logo">🎨</div>
+          <h2>Buat Akun Baru</h2>
+          <p>Bergabung dengan AdCraft Studio</p>
+        </div>
+        
+        <div class="role-selector">
+          <div class="role-option active" data-role="client">
+            <div class="role-icon">👤</div>
+            <div>Klien</div>
+          </div>
+          <div class="role-option" data-role="creative">
+            <div class="role-icon">🎨</div>
+            <div>Tim Kreatif</div>
+          </div>
+        </div>
+        
+        <form id="registerForm">
+          <div class="form-group">
+            <label class="form-label" for="regName">Nama Lengkap</label>
+            <input type="text" id="regName" class="form-input" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regEmail">Email</label>
+            <input type="email" id="regEmail" class="form-input" placeholder="nama@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regPhone">No. Telepon</label>
+            <input type="tel" id="regPhone" class="form-input" placeholder="08xxxxxxxxxx">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regPassword">Password</label>
+            <input type="password" id="regPassword" class="form-input" placeholder="Min. 8 karakter" required>
+          </div>
+          <label class="form-checkbox" style="margin-bottom:24px;">
+            <input type="checkbox" required> Saya setuju dengan <a href="#" style="color:var(--primary-light);">Syarat & Ketentuan</a>
+          </label>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Daftar Sekarang</button>
+        </form>
+        
+        <div class="auth-footer">
+          Sudah punya akun? <a href="#login">Masuk</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PAGE: SERVICES CATALOG -->
+  <!-- ============================================================ -->
+  <div class="page-view" id="page-services">
+    <div style="padding-top:calc(var(--nav-height) + 48px);">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">Katalog Layanan</div>
+          <h2 class="section-title">Pilih Layanan <span class="text-gradient">Yang Anda Butuhkan</span></h2>
+          <p class="section-desc">Temukan solusi iklan digital yang tepat untuk bisnis Anda</p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="tabs" data-tab-group="services-filter" style="justify-content:center;max-width:600px;margin:0 auto var(--space-xl);">
+          <button class="tab-btn active" data-tab="all">Semua</button>
+          <button class="tab-btn" data-tab="desain">Desain</button>
+          <button class="tab-btn" data-tab="video">Video</button>
+          <button class="tab-btn" data-tab="kampanye">Kampanye</button>
+        </div>
+        
+        <div class="services-grid" style="margin-bottom:64px;">
+          <div class="service-card" onclick="selectService('Iklan Produk E-Commerce')">
+            <div class="service-icon">🛒</div>
+            <h3>Iklan Produk E-Commerce</h3>
+            <p>Desain banner, thumbnail, dan feed post untuk marketplace dan e-commerce.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
+              <span class="service-tag">Rp 1.500.000</span>
+              <span style="font-size:0.8rem;color:var(--text-muted);">⏱ 3 hari</span>
+            </div>
+          </div>
+
+          <div class="service-card" onclick="selectService('Company Profile')">
+            <div class="service-icon">🏢</div>
+            <h3>Company Profile</h3>
+            <p>Presentasi profil perusahaan lengkap dengan brand identity dan desain premium.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
+              <span class="service-tag">Rp 5.000.000</span>
+              <span style="font-size:0.8rem;color:var(--text-muted);">⏱ 7 hari</span>
+            </div>
+          </div>
+
+          <div class="service-card" onclick="selectService('Kampanye Digital 360')">
+            <div class="service-icon">🌐</div>
+            <h3>Kampanye Digital 360°</h3>
+            <p>Strategi kampanye terintegrasi mencakup desain, copywriting, dan perencanaan media.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
+              <span class="service-tag">Rp 12.000.000</span>
+              <span style="font-size:0.8rem;color:var(--text-muted);">⏱ 14 hari</span>
+            </div>
+          </div>
+
+          <div class="service-card" onclick="selectService('Paket UMKM')">
+            <div class="service-icon">🏪</div>
+            <h3>Paket UMKM Go Digital</h3>
+            <p>Paket lengkap logo, kartu nama, banner, dan feed sosial media untuk UMKM.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
+              <span class="service-tag">Rp 800.000</span>
+              <span style="font-size:0.8rem;color:var(--text-muted);">⏱ 2 hari</span>
+            </div>
+          </div>
+
+          <div class="service-card" onclick="selectService('Video Iklan Pendek')">
+            <div class="service-icon">🎬</div>
+            <h3>Video Iklan Pendek</h3>
+            <p>Produksi video 15-60 detik untuk Instagram Reels, TikTok, dan YouTube Shorts.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
+              <span class="service-tag">Rp 3.500.000</span>
+              <span style="font-size:0.8rem;color:var(--text-muted);">⏱ 5 hari</span>
+            </div>
+          </div>
+
+          <div class="service-card" onclick="selectService('Iklan Media Sosial')">
+            <div class="service-icon">📱</div>
+            <h3>Iklan Media Sosial</h3>
+            <p>Paket konten feed & story untuk Instagram, Facebook, dan platform lainnya.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
+              <span class="service-tag">Rp 1.200.000</span>
+              <span style="font-size:0.8rem;color:var(--text-muted);">⏱ 3 hari</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PAGE: ORDER (Multi-Step Wizard) -->
+  <!-- ============================================================ -->
+  <div class="page-view" id="page-order">
+    <div style="padding-top:calc(var(--nav-height) + 48px);min-height:100vh;">
+      <div class="container" style="max-width:800px;">
+        <div class="section-header">
+          <div class="section-label">Pemesanan</div>
+          <h2 class="section-title">Pesan <span class="text-gradient">Jasa Iklan</span></h2>
+        </div>
+        
+        <!-- Wizard Steps Indicator -->
+        <div class="wizard-steps">
+          <div class="wizard-step active">
+            <div class="step-circle">1</div>
+            <span class="step-label">Pilih Layanan</span>
+          </div>
+          <div class="wizard-step">
+            <div class="step-circle">2</div>
+            <span class="step-label">Upload Brief</span>
+          </div>
+          <div class="wizard-step">
+            <div class="step-circle">3</div>
+            <span class="step-label">Detail Proyek</span>
+          </div>
+          <div class="wizard-step">
+            <div class="step-circle">4</div>
+            <span class="step-label">Konfirmasi</span>
+          </div>
+        </div>
+        
+        <!-- Wizard Content -->
+        <div class="card" style="padding:32px;">
+          <!-- Step 1 -->
+          <div class="wizard-panel" id="wizardStep1">
+            <h3 style="margin-bottom:24px;">Pilih Jenis Layanan</h3>
+            <div class="form-group">
+              <label class="form-label">Kategori Layanan</label>
+              <select class="form-select" id="orderService">
+                <option value="">-- Pilih Layanan --</option>
+                <option value="produk">Iklan Produk</option>
+                <option value="compro">Company Profile</option>
+                <option value="kampanye">Kampanye Digital</option>
+                <option value="umkm">Paket UMKM</option>
+                <option value="sosmed">Media Sosial</option>
+                <option value="video">Video Promosi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Paket</label>
+              <select class="form-select">
+                <option value="">-- Pilih Paket --</option>
+                <option value="starter">Starter - Rp 1.500.000</option>
+                <option value="pro">Professional - Rp 5.500.000</option>
+                <option value="enterprise">Enterprise - Rp 15.000.000</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Estimasi Deadline</label>
+              <input type="date" class="form-input">
+            </div>
+          </div>
+          
+          <!-- Step 2 -->
+          <div class="wizard-panel" id="wizardStep2" style="display:none;">
+            <h3 style="margin-bottom:24px;">Upload Brief & Referensi</h3>
+            <div class="form-group">
+              <label class="form-label">Deskripsi Proyek</label>
+              <textarea class="form-input" placeholder="Jelaskan kebutuhan iklan Anda secara detail..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Upload Brief / Referensi</label>
+              <div class="upload-area" onclick="showToast('info', 'Demo: File upload berhasil!')">
+                <div class="upload-icon">📁</div>
+                <p style="font-weight:600;margin-bottom:4px;">Drag & drop file atau klik untuk upload</p>
+                <p style="font-size:0.8rem;color:var(--text-muted);">PDF, DOC, JPG, PNG, AI, PSD (maks. 25MB)</p>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Link Referensi (opsional)</label>
+              <input type="url" class="form-input" placeholder="https://www.contoh-referensi.com">
+            </div>
+          </div>
+          
+          <!-- Step 3 -->
+          <div class="wizard-panel" id="wizardStep3" style="display:none;">
+            <h3 style="margin-bottom:24px;">Detail Kebutuhan Proyek</h3>
+            <div class="form-group">
+              <label class="form-label">Nama Brand / Bisnis</label>
+              <input type="text" class="form-input" placeholder="Nama brand Anda">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Target Audiens</label>
+              <input type="text" class="form-input" placeholder="Contoh: Wanita 25-35 tahun, profesional muda">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Warna Brand (opsional)</label>
+              <div style="display:flex;gap:8px;">
+                <input type="color" value="#6C3CE1" style="width:48px;height:40px;border:none;border-radius:8px;cursor:pointer;">
+                <input type="color" value="#FF6B35" style="width:48px;height:40px;border:none;border-radius:8px;cursor:pointer;">
+                <input type="text" class="form-input" placeholder="atau masukkan kode warna" style="flex:1;">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Catatan Tambahan</label>
+              <textarea class="form-input" placeholder="Informasi tambahan yang perlu diketahui tim kreatif..."></textarea>
+            </div>
+          </div>
+          
+          <!-- Step 4 -->
+          <div class="wizard-panel" id="wizardStep4" style="display:none;">
+            <h3 style="margin-bottom:24px;">Konfirmasi Pesanan</h3>
+            <div class="order-summary" style="background:var(--bg-tertiary);">
+              <h4 style="margin-bottom:16px;">📋 Ringkasan Pesanan</h4>
+              <div class="summary-row">
+                <span>Layanan</span>
+                <span style="font-weight:600;">Iklan Produk - Professional</span>
+              </div>
+              <div class="summary-row">
+                <span>Estimasi Pengerjaan</span>
+                <span>5 hari kerja</span>
+              </div>
+              <div class="summary-row">
+                <span>Revisi</span>
+                <span>Unlimited</span>
+              </div>
+              <div class="summary-row">
+                <span>Output</span>
+                <span>5 Desain + 1 Video</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total Biaya</span>
+                <span class="text-gradient">Rp 5.500.000</span>
+              </div>
+            </div>
+            <label class="form-checkbox" style="margin-top:16px;">
+              <input type="checkbox"> Saya telah membaca dan menyetujui <a href="#" style="color:var(--primary-light);">syarat & ketentuan</a>
+            </label>
+          </div>
+          
+          <!-- Wizard Actions -->
+          <div class="wizard-actions">
+            <button class="btn btn-ghost" id="wizardPrev" onclick="prevStep()" style="visibility:hidden;">← Kembali</button>
+            <button class="btn btn-primary" id="wizardNext" onclick="nextStep()">Selanjutnya →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PAGE: DASHBOARD CLIENT -->
+  <!-- ============================================================ -->
+  <div class="page-view" id="page-dashboard-client">
+    <div class="dashboard">
+      <div class="dashboard-main">
+        <div class="dashboard-header">
+          <div>
+            <h1>Dashboard Klien</h1>
+            <p class="header-subtitle">Selamat datang kembali! Berikut ringkasan proyek Anda.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="router.navigate('#order')">+ Pesan Jasa Baru</button>
+        </div>
+        
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-icon purple">📊</div>
+              <span class="stat-change up">+12%</span>
+            </div>
+            <div class="stat-value">5</div>
+            <div class="stat-label">Total Proyek</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-icon orange">🔥</div>
+            </div>
+            <div class="stat-value">3</div>
+            <div class="stat-label">Sedang Dikerjakan</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-icon green">✅</div>
+            </div>
+            <div class="stat-value">1</div>
+            <div class="stat-label">Selesai</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-icon blue">💳</div>
+            </div>
+            <div class="stat-value">Rp 31Jt</div>
+            <div class="stat-label">Total Spending</div>
+          </div>
+        </div>
+        
+        <!-- Active Projects -->
+        <div class="table-container" style="margin-bottom:24px;">
+          <div class="table-header">
+            <h3>📁 Proyek Aktif</h3>
+            <a href="#project-detail" class="btn btn-ghost btn-sm">Lihat Semua →</a>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Proyek</th>
+                <th>Status</th>
+                <th>Progress</th>
+                <th>Biaya</th>
+                <th>Tanggal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr onclick="router.navigate('#project-detail')" style="cursor:pointer;">
+                <td style="font-weight:600;color:var(--text-primary);">Iklan Produk Skincare</td>
+                <td><span class="status-badge active">Dikerjakan</span></td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="progress-bar" style="width:100px;">
+                      <div class="progress-fill" style="width:65%;"></div>
+                    </div>
+                    <span>65%</span>
+                  </div>
+                </td>
+                <td>Rp 5.500.000</td>
+                <td>01 Jun 2026</td>
+              </tr>
+              <tr onclick="router.navigate('#project-detail')" style="cursor:pointer;">
+                <td style="font-weight:600;color:var(--text-primary);">Company Profile Tech</td>
+                <td><span class="status-badge review">Review</span></td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="progress-bar" style="width:100px;">
+                      <div class="progress-fill" style="width:90%;"></div>
+                    </div>
+                    <span>90%</span>
+                  </div>
+                </td>
+                <td>Rp 12.000.000</td>
+                <td>28 Mei 2026</td>
+              </tr>
+              <tr>
+                <td style="font-weight:600;color:var(--text-primary);">Video Promosi UMKM</td>
+                <td><span class="status-badge active">Dikerjakan</span></td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="progress-bar" style="width:100px;">
+                      <div class="progress-fill" style="width:45%;"></div>
+                    </div>
+                    <span>45%</span>
+                  </div>
+                </td>
+                <td>Rp 7.500.000</td>
+                <td>03 Jun 2026</td>
+              </tr>
+              <tr>
+                <td style="font-weight:600;color:var(--text-primary);">Iklan Media Sosial</td>
+                <td><span class="status-badge pending">Menunggu</span></td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="progress-bar" style="width:100px;">
+                      <div class="progress-fill" style="width:20%;"></div>
+                    </div>
+                    <span>20%</span>
+                  </div>
+                </td>
+                <td>Rp 2.800.000</td>
+                <td>05 Jun 2026</td>
+              </tr>
+              <tr>
+                <td style="font-weight:600;color:var(--text-primary);">Kampanye Ramadhan</td>
+                <td><span class="status-badge completed">Selesai</span></td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="progress-bar" style="width:100px;">
+                      <div class="progress-fill" style="width:100%;"></div>
+                    </div>
+                    <span>100%</span>
+                  </div>
+                </td>
+                <td>Rp 3.200.000</td>
+                <td>15 Mei 2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PAGE: DASHBOARD CREATIVE TEAM -->
+  <!-- ============================================================ -->
+  <div class="page-view" id="page-dashboard-creative">
+    <div class="dashboard">
+      <div class="dashboard-main">
+        <div class="dashboard-header">
+          <div>
+            <h1>🎨 Dashboard Tim Kreatif</h1>
+            <p class="header-subtitle">Kelola proyek dan pantau performa Anda.</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="quickLogin('client')">👤 View Klien</button>
+            <button class="btn btn-outline btn-sm" onclick="quickLogin('admin')">⚙️ View Admin</button>
+          </div>
+        </div>
+        
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-icon purple">🎯</div>
+            </div>
+            <div class="stat-value">8</div>
+            <div class="stat-label">Proyek Ditugaskan</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-icon orange">⏳</div>
+            </div>
+            <div class="stat-value">3</div>
+            <div class="stat-label">Menunggu Review</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-icon green">✅</div>
+              <span class="stat-change up">+5</span>
+            </div>
+            <div class="stat-value">24</div>
+            <div class="stat-label">Selesai Bulan Ini</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-icon blue">⭐</div>
+            </div>
+            <div class="stat-value">4.9</div>
+            <div class="stat-label">Rating Rata-rata</div>
+          </div>
+        </div>
+        
+        <!-- Tabs -->
+        <div class="tabs" data-tab-group="creative-tabs">
+          <button class="tab-btn active" data-tab="creative-active">Proyek Aktif</button>
+          <button class="tab-btn" data-tab="creative-completed">Selesai</button>
+          <button class="tab-btn" data-tab="creative-upload">Upload Hasil</button>
+        </div>
+        
+        <div data-tab-group="creative-tabs">
+          <!-- Active Projects Tab -->
+          <div class="tab-content active" id="creative-active">
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Proyek</th>
+                    <th>Klien</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:600;color:var(--text-primary);">Iklan Produk Skincare</td>
+                    <td>PT Beauty Corp</td>
+                    <td>06 Jun 2026</td>
+                    <td><span class="status-badge active">Dikerjakan</span></td>
+                    <td><button class="btn btn-primary btn-sm" onclick="showToast('info','Membuka detail proyek...')">Detail</button></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;color:var(--text-primary);">Company Profile Tech</td>
+                    <td>Startup XYZ</td>
+                    <td>04 Jun 2026</td>
+                    <td><span class="status-badge review">Review Klien</span></td>
+                    <td><button class="btn btn-outline btn-sm" onclick="showToast('info','Menunggu feedback klien...')">Tracking</button></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;color:var(--text-primary);">Video Promosi UMKM</td>
+                    <td>Batik Nusantara</td>
+                    <td>08 Jun 2026</td>
+                    <td><span class="status-badge active">Dikerjakan</span></td>
+                    <td><button class="btn btn-primary btn-sm" onclick="showToast('info','Membuka detail proyek...')">Detail</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <!-- Completed Tab -->
+          <div class="tab-content" id="creative-completed">
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Proyek</th>
+                    <th>Klien</th>
+                    <th>Rating</th>
+                    <th>Pendapatan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:600;color:var(--text-primary);">Kampanye Ramadhan</td>
+                    <td>Toko Berkah</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                    <td style="color:var(--success);">Rp 2.240.000</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;color:var(--text-primary);">Iklan Produk Fashion</td>
+                    <td>Boutique Ella</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                    <td style="color:var(--success);">Rp 1.050.000</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;color:var(--text-primary);">Banner Event Workshop</td>
+                    <td>EduTech ID</td>
+                    <td>⭐⭐⭐⭐</td>
+                    <td style="color:var(--success);">Rp 840.000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <!-- Upload Tab -->
+          <div class="tab-content" id="creative-upload">
+            <div class="card" style="max-width:600px;">
+              <h3 style="margin-bottom:16px;">Upload Hasil Desain</h3>
+              <div class="form-group">
+                <label class="form-label">Pilih Proyek</label>
+                <select class="form-select">
+                  <option>Iklan Produk Skincare - PT Beauty Corp</option>
+                  <option>Video Promosi UMKM - Batik Nusantara</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">File Desain</label>
+                <div class="upload-area" onclick="showToast('success','Demo: File berhasil diupload!')">
+                  <div class="upload-icon">📤</div>
+                  <p style="font-weight:600;">Upload file desain</p>
+                  <p style="font-size:0.8rem;color:var(--text-muted);">AI, PSD, JPG, PNG, MP4 (maks. 100MB)</p>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Catatan</label>
+                <textarea class="form-input" placeholder="Catatan untuk klien..."></textarea>
+              </div>
+              <button class="btn btn-primary" onclick="showToast('success','Hasil desain berhasil dikirim ke klien!')">📤 Kirim ke Klien</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PAGE: DASHBOARD ADMIN -->
+  <!-- ============================================================ -->
+  <div class="page-view" id="page-dashboard-admin">
+    <div class="dashboard">
+      <div class="dashboard-main">
+        <div class="dashboard-header">
+          <div>
+            <h1>⚙️ Dashboard Admin</h1>
+            <p class="header-subtitle">Overview platform AdCraft Studio</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="quickLogin('client')">👤 View Klien</button>
+            <button class="btn btn-outline btn-sm" onclick="quickLogin('creative')">🎨 View Kreatif</button>
+          </div>
+        </div>
+        
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-icon purple">👥</div>
+              <span class="stat-change up">+28</span>
+            </div>
+            <div class="stat-value">1,247</div>
+            <div class="stat-label">Total Pengguna</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-icon orange">📁</div>
+              <span class="stat-change up">+15</span>
+            </div>
+            <div class="stat-value">523</div>
+            <div class="stat-label">Total Proyek</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-icon green">💰</div>
+              <span class="stat-change up">+18%</span>
+            </div>
+            <div class="stat-value">Rp 847Jt</div>
+            <div class="stat-label">Total Pendapatan</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-icon blue">📈</div>
+            </div>
+            <div class="stat-value">4.8</div>
+            <div class="stat-label">Rating Platform</div>
+          </div>
+        </div>
+        
+        <!-- Charts Row -->
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-bottom:24px;">
+          <!-- Revenue Chart -->
+          <div class="chart-container">
+            <h3 style="margin-bottom:16px;">📈 Pendapatan Bulanan (Juta Rp)</h3>
+            <div class="bar-chart">
+              <div class="bar-item">
+                <div class="bar-value">45</div>
+                <div class="bar" data-height="35" style="height:4px;"></div>
+                <div class="bar-label">Jan</div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-value">62</div>
+                <div class="bar" data-height="48" style="height:4px;"></div>
+                <div class="bar-label">Feb</div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-value">78</div>
+                <div class="bar" data-height="60" style="height:4px;"></div>
+                <div class="bar-label">Mar</div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-value">55</div>
+                <div class="bar" data-height="42" style="height:4px;"></div>
+                <div class="bar-label">Apr</div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-value">91</div>
+                <div class="bar" data-height="70" style="height:4px;"></div>
+                <div class="bar-label">Mei</div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-value">120</div>
+                <div class="bar" data-height="92" style="height:4px;" style="background:var(--gradient-accent);"></div>
+                <div class="bar-label">Jun</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Project Status Donut -->
+          <div class="chart-container" style="display:flex;flex-direction:column;align-items:center;">
+            <h3 style="margin-bottom:16px;align-self:flex-start;">📊 Status Proyek</h3>
+            <div class="donut-chart" style="background: conic-gradient(var(--success) 0% 40%, var(--primary) 40% 65%, var(--warning) 65% 85%, var(--error) 85% 100%);">
+              <div class="donut-inner">
+                <div class="donut-value">523</div>
+                <div class="donut-label">Total</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;font-size:0.8rem;">
+              <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--success);"></span> Selesai 40%</span>
+              <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--primary);"></span> Aktif 25%</span>
+              <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--warning);"></span> Pending 20%</span>
+              <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--error);"></span> Dibatalkan 15%</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Tabs: Users & Projects -->
+        <div class="tabs" data-tab-group="admin-tabs">
+          <button class="tab-btn active" data-tab="admin-users">Pengguna</button>
+          <button class="tab-btn" data-tab="admin-projects">Proyek</button>
+          <button class="tab-btn" data-tab="admin-finance">Keuangan</button>
+        </div>
+        
+        <div data-tab-group="admin-tabs">
+          <div class="tab-content active" id="admin-users">
+            <div class="table-container">
+              <div class="table-header">
+                <h3>👥 Daftar Pengguna</h3>
+                <input type="text" class="form-input" placeholder="🔍 Cari pengguna..." style="max-width:250px;">
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Nama</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Bergabung</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:600;color:var(--text-primary);">Andi Susanto</td>
+                    <td>andi@email.com</td>
+                    <td>Klien</td>
+                    <td>01 Jan 2026</td>
+                    <td><span class="status-badge active">Aktif</span></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;color:var(--text-primary);">Diana Rahmawati</td>
+                    <td>diana@techsol.id</td>
+                    <td>Klien</td>
+                    <td>15 Feb 2026</td>
+                    <td><span class="status-badge active">Aktif</span></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;color:var(--text-primary);">Reza Artista</td>
+                    <td>reza@kreativ.id</td>
+                    <td>Tim Kreatif</td>
+                    <td>20 Jan 2026</td>
+                    <td><span class="status-badge active">Aktif</span></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;color:var(--text-primary);">Sarah Designer</td>
+                    <td>sarah@design.co</td>
+                    <td>Tim Kreatif</td>
+                    <td>10 Mar 2026</td>
+                    <td><span class="status-badge active">Aktif</span></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;color:var(--text-primary);">Budi Wicaksono</td>
+                    <td>budi@startupxyz.com</td>
+                    <td>Klien</td>
+                    <td>05 Apr 2026</td>
+                    <td><span class="status-badge pending">Pending</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <div class="tab-content" id="admin-projects">
+            <div class="table-container">
+              <div class="table-header">
+                <h3>📁 Semua Proyek</h3>
+                <div style="display:flex;gap:8px;">
+                  <select class="form-select" style="width:150px;padding:8px 12px;">
+                    <option>Semua Status</option>
+                    <option>Aktif</option>
+                    <option>Review</option>
+                    <option>Selesai</option>
+                    <option>Pending</option>
+                  </select>
+                </div>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Proyek</th>
+                    <th>Klien</th>
+                    <th>Tim Kreatif</th>
+                    <th>Status</th>
+                    <th>Nilai</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:600;color:var(--text-primary);">Iklan Produk Skincare</td>
+                    <td>PT Beauty Corp</td>
+                    <td>Reza Artista</td>
+                    <td><span class="status-badge active">Aktif</span></td>
+                    <td>Rp 5.500.000</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;color:var(--text-primary);">Company Profile Tech</td>
+                    <td>Startup XYZ</td>
+                    <td>Sarah Designer</td>
+                    <td><span class="status-badge review">Review</span></td>
+                    <td>Rp 12.000.000</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;color:var(--text-primary);">Kampanye Ramadhan</td>
+                    <td>Toko Berkah</td>
+                    <td>Reza Artista</td>
+                    <td><span class="status-badge completed">Selesai</span></td>
+                    <td>Rp 3.200.000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <div class="tab-content" id="admin-finance">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+              <div class="card">
+                <h4 style="margin-bottom:16px;">💰 Ringkasan Keuangan</h4>
+                <div class="summary-row">
+                  <span>Pendapatan Bulan Ini</span>
+                  <span style="font-weight:600;color:var(--success);">Rp 120.500.000</span>
+                </div>
+                <div class="summary-row">
+                  <span>Komisi Tim Kreatif</span>
+                  <span style="color:var(--text-secondary);">Rp 84.350.000</span>
+                </div>
+                <div class="summary-row">
+                  <span>Biaya Operasional</span>
+                  <span style="color:var(--text-secondary);">Rp 12.050.000</span>
+                </div>
+                <div class="summary-row total">
+                  <span>Laba Bersih</span>
+                  <span style="color:var(--success);">Rp 24.100.000</span>
+                </div>
+              </div>
+              <div class="card">
+                <h4 style="margin-bottom:16px;">📊 Metode Pembayaran</h4>
+                <div class="summary-row"><span>Transfer Bank</span><span>45%</span></div>
+                <div class="summary-row"><span>E-Wallet (GoPay/OVO)</span><span>30%</span></div>
+                <div class="summary-row"><span>Kartu Kredit</span><span>15%</span></div>
+                <div class="summary-row"><span>Virtual Account</span><span>10%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PAGE: PROJECT DETAIL -->
+  <!-- ============================================================ -->
+  <div class="page-view" id="page-project-detail">
+    <div class="dashboard">
+      <div class="dashboard-main">
+        <div class="dashboard-header">
+          <div>
+            <a href="#dashboard-client" style="font-size:0.85rem;color:var(--primary-light);display:flex;align-items:center;gap:4px;margin-bottom:8px;">← Kembali ke Dashboard</a>
+            <h1>Iklan Produk Skincare</h1>
+            <p class="header-subtitle">PT Beauty Corp • Dimulai 01 Jun 2026</p>
+          </div>
+          <span class="status-badge active" style="font-size:0.85rem;padding:8px 16px;">🔥 Sedang Dikerjakan</span>
+        </div>
+        
+        <!-- Progress Overview -->
+        <div class="card" style="margin-bottom:24px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <h3>📈 Progress Proyek</h3>
+            <span style="font-size:1.5rem;font-weight:800;" class="text-gradient">65%</span>
+          </div>
+          <div class="progress-bar" style="height:10px;">
+            <div class="progress-fill" style="width:65%;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:0.8rem;color:var(--text-muted);">
+            <span>Mulai: 01 Jun 2026</span>
+            <span>Deadline: 06 Jun 2026</span>
+          </div>
+        </div>
+        
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+          <!-- Timeline -->
+          <div class="card">
+            <h3 style="margin-bottom:24px;">📅 Timeline</h3>
+            <div class="project-timeline">
+              <div class="timeline-item completed">
+                <div class="timeline-date">01 Jun 2026, 09:00</div>
+                <div class="timeline-title">Brief Diterima</div>
+                <div class="timeline-desc">Brief dan referensi dari klien telah diterima dan dianalisis.</div>
+              </div>
+              <div class="timeline-item completed">
+                <div class="timeline-date">01 Jun 2026, 14:00</div>
+                <div class="timeline-title">Penawaran Disetujui</div>
+                <div class="timeline-desc">Klien menyetujui penawaran Rp 5.500.000 untuk paket Professional.</div>
+              </div>
+              <div class="timeline-item completed">
+                <div class="timeline-date">02 Jun 2026, 10:00</div>
+                <div class="timeline-title">Pembayaran Dikonfirmasi</div>
+                <div class="timeline-desc">Pembayaran telah diterima via transfer bank.</div>
+              </div>
+              <div class="timeline-item active">
+                <div class="timeline-date">03 Jun 2026, 11:00</div>
+                <div class="timeline-title">Proses Desain</div>
+                <div class="timeline-desc">Tim kreatif sedang mengerjakan 5 desain iklan dan 1 video pendek.</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-date">Estimasi 05 Jun 2026</div>
+                <div class="timeline-title">Review Klien</div>
+                <div class="timeline-desc">Menunggu review dan persetujuan dari klien.</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-date">Estimasi 06 Jun 2026</div>
+                <div class="timeline-title">Pengiriman Final</div>
+                <div class="timeline-desc">File final dikirim dalam format AI, PSD, JPG, PNG.</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Chat -->
+          <div>
+            <div class="chat-container" style="margin-bottom:24px;">
+              <div style="padding:16px;border-bottom:1px solid var(--border);">
+                <h3>💬 Komunikasi</h3>
+              </div>
+              <div class="chat-messages" id="chatMessages">
+                <div class="chat-message">
+                  <div class="chat-avatar">TK</div>
+                  <div class="chat-bubble">Halo! Brief sudah kami terima. Kami akan mulai mengerjakan desain hari ini.</div>
+                </div>
+                <div class="chat-message sent">
+                  <div class="chat-avatar">U</div>
+                  <div class="chat-bubble">Terima kasih! Tolong prioritaskan desain untuk Instagram feed dulu ya.</div>
+                </div>
+                <div class="chat-message">
+                  <div class="chat-avatar">TK</div>
+                  <div class="chat-bubble">Siap! Berikut draft awal untuk Instagram feed. Mohon review ya 🎨</div>
+                </div>
+                <div class="chat-message sent">
+                  <div class="chat-avatar">U</div>
+                  <div class="chat-bubble">Wah bagus! Warnanya sudah sesuai. Bisa tambah elemen gradient di bagian bawah?</div>
+                </div>
+                <div class="chat-message">
+                  <div class="chat-avatar">TK</div>
+                  <div class="chat-bubble">Baik, akan kami tambahkan. Estimasi revisi selesai besok pagi 👍</div>
+                </div>
+              </div>
+              <div class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="Ketik pesan...">
+                <button class="btn btn-primary btn-sm" id="chatSend">Kirim</button>
+              </div>
+            </div>
+            
+            <!-- Project Info -->
+            <div class="card">
+              <h4 style="margin-bottom:12px;">📋 Detail Proyek</h4>
+              <div class="summary-row"><span>Layanan</span><span>Iklan Produk - Professional</span></div>
+              <div class="summary-row"><span>Output</span><span>5 Desain + 1 Video 30s</span></div>
+              <div class="summary-row"><span>Revisi</span><span>Unlimited</span></div>
+              <div class="summary-row"><span>Tim Kreatif</span><span>Reza Artista</span></div>
+              <div class="summary-row total"><span>Total Biaya</span><span>Rp 5.500.000</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PAGE: PAYMENT -->
+  <!-- ============================================================ -->
+  <div class="page-view" id="page-payment">
+    <div style="padding-top:calc(var(--nav-height) + 48px);min-height:100vh;">
+      <div class="container" style="max-width:900px;">
+        <div class="section-header">
+          <div class="section-label">Pembayaran</div>
+          <h2 class="section-title">Selesaikan <span class="text-gradient">Pembayaran</span></h2>
+        </div>
+        
+        <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:32px;">
+          <!-- Payment Methods -->
+          <div>
+            <h3 style="margin-bottom:16px;">Pilih Metode Pembayaran</h3>
+            <div class="payment-methods">
+              <div class="payment-method selected">
+                <div class="method-radio"></div>
+                <div class="method-icon">🏦</div>
+                <div>
+                  <div class="method-name">Transfer Bank</div>
+                  <div class="method-desc">BCA, Mandiri, BNI, BRI</div>
+                </div>
+              </div>
+              <div class="payment-method">
+                <div class="method-radio"></div>
+                <div class="method-icon">📱</div>
+                <div>
+                  <div class="method-name">E-Wallet</div>
+                  <div class="method-desc">GoPay, OVO, DANA, ShopeePay</div>
+                </div>
+              </div>
+              <div class="payment-method">
+                <div class="method-radio"></div>
+                <div class="method-icon">💳</div>
+                <div>
+                  <div class="method-name">Kartu Kredit/Debit</div>
+                  <div class="method-desc">Visa, Mastercard, JCB</div>
+                </div>
+              </div>
+              <div class="payment-method">
+                <div class="method-radio"></div>
+                <div class="method-icon">🏪</div>
+                <div>
+                  <div class="method-name">Virtual Account</div>
+                  <div class="method-desc">Bayar via ATM atau m-Banking</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Order Summary -->
+          <div>
+            <div class="order-summary">
+              <h3 style="margin-bottom:16px;">📋 Ringkasan Pesanan</h3>
+              <div class="summary-row"><span>Layanan</span><span>Iklan Produk</span></div>
+              <div class="summary-row"><span>Paket</span><span>Professional</span></div>
+              <div class="summary-row"><span>Desain</span><span>5 desain</span></div>
+              <div class="summary-row"><span>Video</span><span>1 video (30s)</span></div>
+              <div class="summary-row"><span>Revisi</span><span>Unlimited</span></div>
+              <div class="summary-row"><span>Subtotal</span><span>Rp 5.500.000</span></div>
+              <div class="summary-row"><span>Biaya Layanan</span><span>Rp 55.000</span></div>
+              <div class="summary-row total">
+                <span>Total Pembayaran</span>
+                <span class="text-gradient" style="font-size:1.3rem;">Rp 5.555.000</span>
+              </div>
+              <button class="btn btn-primary btn-lg" id="payBtn" style="width:100%;margin-top:24px;" onclick="processPayment()">
+                💳 Bayar Sekarang
+              </button>
+              <p style="font-size:0.75rem;color:var(--text-muted);text-align:center;margin-top:12px;">
+                🔒 Pembayaran aman & terenkripsi
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PAGE: PROFILE -->
+  <!-- ============================================================ -->
+  <div class="page-view" id="page-profile">
+    <div class="dashboard">
+      <div class="dashboard-main">
+        <div class="dashboard-header">
+          <div>
+            <a href="#dashboard-client" style="font-size:0.85rem;color:var(--primary-light);display:flex;align-items:center;gap:4px;margin-bottom:8px;">← Kembali ke Dashboard</a>
+            <h1>Profil Saya</h1>
+          </div>
+        </div>
+        
+        <!-- Profile Header -->
+        <div class="card" style="margin-bottom:24px;">
+          <div class="profile-header">
+            <div class="profile-avatar">
+              KD
+              <div class="edit-overlay">📷</div>
+            </div>
+            <div class="profile-info">
+              <h2>Klien Demo</h2>
+              <p class="profile-role">👤 Klien</p>
+              <p class="profile-email">klien@adcraft.id</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Tabs -->
+        <div class="tabs" data-tab-group="profile-tabs">
+          <button class="tab-btn active" data-tab="profile-edit">Edit Profil</button>
+          <button class="tab-btn" data-tab="profile-review">Beri Review</button>
+          <button class="tab-btn" data-tab="profile-history">Riwayat</button>
+        </div>
+        
+        <div data-tab-group="profile-tabs">
+          <!-- Edit Profile -->
+          <div class="tab-content active" id="profile-edit">
+            <div class="card" style="max-width:600px;">
+              <div class="form-group">
+                <label class="form-label">Nama Lengkap</label>
+                <input type="text" class="form-input" value="Klien Demo">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" value="klien@adcraft.id">
+              </div>
+              <div class="form-group">
+                <label class="form-label">No. Telepon</label>
+                <input type="tel" class="form-input" value="081234567890">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Perusahaan / Bisnis</label>
+                <input type="text" class="form-input" placeholder="Nama perusahaan Anda">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Alamat</label>
+                <textarea class="form-input" style="min-height:80px;" placeholder="Alamat lengkap..."></textarea>
+              </div>
+              <button class="btn btn-primary" onclick="showToast('success','Profil berhasil diperbarui!')">💾 Simpan Perubahan</button>
+            </div>
+          </div>
+          
+          <!-- Review -->
+          <div class="tab-content" id="profile-review">
+            <div class="card" style="max-width:600px;">
+              <h3 style="margin-bottom:24px;">⭐ Berikan Rating & Review</h3>
+              <div class="form-group">
+                <label class="form-label">Pilih Proyek</label>
+                <select class="form-select">
+                  <option>Kampanye Ramadhan - Toko Berkah (Selesai)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Rating</label>
+                <div class="stars-input">
+                  <span class="star active">★</span>
+                  <span class="star active">★</span>
+                  <span class="star active">★</span>
+                  <span class="star active">★</span>
+                  <span class="star">★</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Ulasan</label>
+                <textarea class="form-input" placeholder="Bagikan pengalaman Anda..."></textarea>
+              </div>
+              <button class="btn btn-primary" onclick="showToast('success','Review berhasil dikirim! Terima kasih atas feedback Anda.')">📝 Kirim Review</button>
+            </div>
+          </div>
+          
+          <!-- History -->
+          <div class="tab-content" id="profile-history">
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Proyek</th>
+                    <th>Tanggal</th>
+                    <th>Status</th>
+                    <th>Biaya</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:600;color:var(--text-primary);">Iklan Produk Skincare</td>
+                    <td>01 Jun 2026</td>
+                    <td><span class="status-badge active">Dikerjakan</span></td>
+                    <td>Rp 5.500.000</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;color:var(--text-primary);">Company Profile Tech</td>
+                    <td>28 Mei 2026</td>
+                    <td><span class="status-badge review">Review</span></td>
+                    <td>Rp 12.000.000</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;color:var(--text-primary);">Kampanye Ramadhan</td>
+                    <td>15 Mei 2026</td>
+                    <td><span class="status-badge completed">Selesai</span></td>
+                    <td>Rp 3.200.000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
